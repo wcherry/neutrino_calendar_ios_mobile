@@ -167,6 +167,7 @@ final class AttachmentFilesTests: XCTestCase {
         let start = try XCTUnwrap(body.range(of: marker)).upperBound
         let end = try XCTUnwrap(body.range(of: Data("\r\n--".utf8), in: start..<body.endIndex)).lowerBound
         XCTAssertEqual(try DriveFileCrypto.decrypt(body[start..<end], dek: dek), Data("jpeg bytes".utf8))
+        XCTAssertTrue(body[start..<end].starts(with: DriveFileCrypto.neb1Magic), "NEB1, neutrino#350")
     }
 
     func testTheAttachmentsFolderIsMadeWhenMissing() async throws {
