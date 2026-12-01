@@ -184,7 +184,7 @@ final class AttachmentFiles: ObservableObject {
 
         let sealed = try await Task.detached(priority: .userInitiated) {
             let dek = DriveFileCrypto.newDEK()
-            return (content: try DriveFileCrypto.encrypt(data, dek: dek),
+            return (content: try DriveFileCrypto.encryptNEB1(data, dek: dek),
                     metadata: try DriveFileCrypto.encryptMetadata(.init(name: fileName, mimeType: mimeType), dek: dek),
                     key: try DriveFileCrypto.seal(dek: dek, toPublicKey: active.publicKey))
         }.value
