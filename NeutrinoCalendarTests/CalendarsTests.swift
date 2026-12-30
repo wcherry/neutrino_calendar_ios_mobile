@@ -158,7 +158,26 @@ final class CalendarRulesTests: XCTestCase {
         XCTAssertFalse(rules.isReadOnly(event("d", in: nil)))
     }
 
-    /// Synced events stay read-only here, by source, until the server writes back (Epic 17).
+    func testASyncedEventIsEditableWhenItsCalendarSyncsBothWays() throws {
+        let calendars = """
+        [{"id":"g","name":"Google","kind":"connection","source":"google","twoWay":true},
+         {"id":"o","name":"Outlook","kind":"connection","source":"outlook"}]
+        """
+        let rules = CalendarRules(try JSONDecoder().decode([UserCalendar].self, from: Data(calendars.utf8)))
+        XCTAssertTrue(rules.isEditable(event("a", in: "g", source: .google)))
+        XCTAssertFalse(rules.isEditable(event("b", in: "o", source: .outlook)))
+
+        let meeting = """
+        {"id":"m","title":"Board","startTime":"2026-10-01T09:00:00Z","endTime":"2026-10-01T10:00:00Z",
+         "source":"google","calendarId":"g","readOnly":true}
+        """
+        let board = try JSONDecoder().decode(CalendarEvent.self, from: Data(meeting.utf8))
+        XCTAssertTrue(rules.isReadOnly(board))
+        XCTAssertFalse(rules.isEditable(board))
+        XCTAssertTrue(CalendarEvent(board, start: board.start, end: board.end, recurrenceRule: nil).readOnly)
+    }
+
+    /// Changes to an event that is only read from its provider would go nowhere.
     func testOnlyNeutrinosOwnEventsInAWritableCalendarAreEditable() {
         let rules = CalendarRules([calendar("mine"), calendar("work", readOnly: true)])
         XCTAssertTrue(rules.isEditable(event("a", in: "mine")))

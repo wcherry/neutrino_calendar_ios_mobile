@@ -43,6 +43,8 @@ struct CalendarEvent: Decodable, Identifiable, Hashable {
     let guests: [EventGuest]
     /// Set when somebody else invited the user. Only they can change the event.
     var invitation: EventInvitedBy?
+    /// Its provider doesn't let this account change it: somebody else's meeting, for one.
+    let readOnly: Bool
 
     /// Whether this is a series: an event with a rule. An exception is never one.
     var isRecurring: Bool { !(recurrenceRule ?? "").isEmpty }
@@ -50,7 +52,7 @@ struct CalendarEvent: Decodable, Identifiable, Hashable {
     private enum CodingKeys: String, CodingKey {
         case id, title, description, startTime, endTime, allDay, location, recurrenceRule
         case attendees, source, createdAt, updatedAt, timezone
-        case recurringEventId, originalStartTime, cancelled, calendarId, availability, guests, invitation
+        case recurringEventId, originalStartTime, cancelled, calendarId, availability, guests, invitation, readOnly
     }
 
     init(from decoder: Decoder) throws {
@@ -76,6 +78,7 @@ struct CalendarEvent: Decodable, Identifiable, Hashable {
             .flatMap(EventAvailability.init(rawValue:)) ?? .busy
         guests = try c.decodeIfPresent([EventGuest].self, forKey: .guests) ?? []
         invitation = try c.decodeIfPresent(EventInvitedBy.self, forKey: .invitation)
+        readOnly = try c.decodeIfPresent(Bool.self, forKey: .readOnly) ?? false
     }
 
     /// For tests and previews.
@@ -84,7 +87,7 @@ struct CalendarEvent: Decodable, Identifiable, Hashable {
          attendees: [String] = [], source: EventSource = .local, timezone: String? = nil,
          recurringEventId: String? = nil, originalStart: Date? = nil, cancelled: Bool = false,
          calendarId: String? = nil, availability: EventAvailability = .busy,
-         guests: [EventGuest] = [], invitation: EventInvitedBy? = nil) {
+         guests: [EventGuest] = [], invitation: EventInvitedBy? = nil, readOnly: Bool = false) {
         self.id = id
         self.title = title
         self.description = description
@@ -105,6 +108,7 @@ struct CalendarEvent: Decodable, Identifiable, Hashable {
         self.availability = availability
         self.guests = guests
         self.invitation = invitation
+        self.readOnly = readOnly
     }
 
     /// `event` with other times and rule: an occurrence of it, or the series as it runs from one.
@@ -114,7 +118,8 @@ struct CalendarEvent: Decodable, Identifiable, Hashable {
                   attendees: event.attendees, source: event.source, timezone: event.timezone,
                   recurringEventId: event.recurringEventId, originalStart: event.originalStart,
                   cancelled: event.cancelled, calendarId: event.calendarId,
-                  availability: event.availability, guests: event.guests, invitation: event.invitation)
+                  availability: event.availability, guests: event.guests, invitation: event.invitation,
+                  readOnly: event.readOnly)
     }
 
     private static func decodeDate(_ c: KeyedDecodingContainer<CodingKeys>, _ key: CodingKeys) throws -> Date {

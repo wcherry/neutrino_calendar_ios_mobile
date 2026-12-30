@@ -345,9 +345,9 @@ struct TaskCheckbox: View {
 
 // MARK: - SourceBadge
 
-/// Marks an event synced from Google, Outlook or iCloud. Those are read-only on this device until
-/// the server can write back to the provider (Epic 17), so the badge is also the reason an edit
-/// button will be missing.
+/// Marks an event synced from Google, Outlook or iCloud. Those can be changed here only
+/// when the server sends changes back to the provider (`UserCalendar.twoWay`), so the badge is
+/// also the reason an edit button may be missing.
 struct SourceBadge: View {
     let text: String
 

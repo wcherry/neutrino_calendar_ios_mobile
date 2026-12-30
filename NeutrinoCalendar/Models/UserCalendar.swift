@@ -28,13 +28,16 @@ struct UserCalendar: Codable, Identifiable, Hashable {
     let isDefault: Bool
     /// A connection calendar's provider: `google`, `outlook`, `apple`.
     let source: String?
+    /// A connection calendar whose events' changes the server sends back to the provider. False
+    /// from a server older than two-way sync.
+    let twoWay: Bool
     /// A holiday calendar's country, ISO 3166-1 alpha-2.
     let country: String?
     var region: String?
     var includeObservances: Bool
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, color, visible, readOnly, kind, isDefault, source, country, region, includeObservances
+        case id, name, color, visible, readOnly, kind, isDefault, source, twoWay, country, region, includeObservances
     }
 
     init(from decoder: Decoder) throws {
@@ -48,6 +51,7 @@ struct UserCalendar: Codable, Identifiable, Hashable {
         kind = (try? c.decodeIfPresent(Kind.self, forKey: .kind)) ?? .local
         isDefault = try c.decodeIfPresent(Bool.self, forKey: .isDefault) ?? false
         source = try c.decodeIfPresent(String.self, forKey: .source)
+        twoWay = try c.decodeIfPresent(Bool.self, forKey: .twoWay) ?? false
         country = try c.decodeIfPresent(String.self, forKey: .country)
         region = try c.decodeIfPresent(String.self, forKey: .region)
         includeObservances = try c.decodeIfPresent(Bool.self, forKey: .includeObservances) ?? false
@@ -55,7 +59,7 @@ struct UserCalendar: Codable, Identifiable, Hashable {
 
     /// For tests and previews.
     init(id: String, name: String, color: String = UserCalendar.palette[0], visible: Bool = true,
-         readOnly: Bool = false, kind: Kind = .local, isDefault: Bool = false, source: String? = nil,
+         readOnly: Bool = false, kind: Kind = .local, isDefault: Bool = false, source: String? = nil, twoWay: Bool = false,
          country: String? = nil, region: String? = nil, includeObservances: Bool = false) {
         self.id = id
         self.name = name
@@ -65,6 +69,7 @@ struct UserCalendar: Codable, Identifiable, Hashable {
         self.kind = kind
         self.isDefault = isDefault
         self.source = source
+        self.twoWay = twoWay
         self.country = country
         self.region = region
         self.includeObservances = includeObservances
@@ -142,16 +147,22 @@ struct CalendarRules: Equatable {
         calendar(of: event)?.visible != false
     }
 
-    /// A holiday, or anything in a read-only calendar. Synced provider events are also read-only
-    /// on this device, by source, until the server can write back to the provider (Epic 17).
+    /// A holiday, anything in a read-only calendar, or an event that its provider doesn't let this
+    /// account change.
     func isReadOnly(_ event: CalendarEvent) -> Bool {
-        event.source == .holidays || calendar(of: event)?.readOnly == true
+        event.source == .holidays || event.readOnly || calendar(of: event)?.readOnly == true
+    }
+
+    /// Whether changes to the event get to where it lives. One synced from a provider that the
+    /// server only reads from would be changed here and nowhere else.
+    func reachesItsSource(_ event: CalendarEvent) -> Bool {
+        event.source == .local || calendar(of: event)?.twoWay == true
     }
 
     /// Whether the event can be edited or deleted here. An event somebody else invited the user to
     /// is theirs to change; saying no takes it out of the calendar.
     func isEditable(_ event: CalendarEvent) -> Bool {
-        event.source == .local && event.invitation == nil && !isReadOnly(event)
+        reachesItsSource(event) && event.invitation == nil && !isReadOnly(event)
     }
 
     /// The calendar's colour, or nil for an event in no known calendar, which is drawn as every
