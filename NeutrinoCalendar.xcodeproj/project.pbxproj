@@ -18,7 +18,9 @@
 		0E54E86A632F0E45832F212E /* WidgetSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59ACC2B984365717F9992EC6 /* WidgetSnapshotStore.swift */; };
 		0F3E558ED0D37A9E8B544F7B /* RecurrenceScopeDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94C57EA1DA8F4277C7799B2 /* RecurrenceScopeDialog.swift */; };
 		101C307335FCB9729DE1B9A0 /* NeutrinoCrypto in Frameworks */ = {isa = PBXBuildFile; productRef = D8975C6C7D8B79B74DFFC014 /* NeutrinoCrypto */; };
+		118C912F6FB4E209FF28A2A6 /* InvitationsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988275DF748CC2E454DAA63E /* InvitationsTests.swift */; };
 		11AC623CE82C89BFF66F1B6B /* EventEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A3472585BDFEC7DEE473CB9 /* EventEditingTests.swift */; };
+		14C58A6B4E0EE8AC68C20199 /* InvitationsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AC79C1763AD6C19C7DCAE0 /* InvitationsService.swift */; };
 		16C755BEBBF485E02AC11BBA /* ReportBugButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67EFAE492E04F1B11E3ECB1F /* ReportBugButton.swift */; };
 		1730682EA0927D596894B371 /* EventFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC947A8E718E9A7AF73F2948 /* EventFormatting.swift */; };
 		175C2F5368539AFDF8736052 /* LayoutDensity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490A8B38BE42B3A0CA896E7D /* LayoutDensity.swift */; };
@@ -65,6 +67,7 @@
 		8D8A1F17193D494569A7FCF9 /* SystemSurfaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF5DD6E4939B601A377EECE /* SystemSurfaces.swift */; };
 		8F740FB922A857B2B62CB648 /* WeekStartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0A11629A835F45A8A03C73 /* WeekStartTests.swift */; };
 		90BA5B6DCAD6023244951D02 /* CalendarsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CDFD2F6203131E9AC74BA85 /* CalendarsTests.swift */; };
+		93D173AD4D9E0771790971DB /* Invitation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23D71D5D0CB752EB00940AF1 /* Invitation.swift */; };
 		9451784E61800ADDF6710912 /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F2774A3BB0925BE5BD15BD /* TasksView.swift */; };
 		957F4627DE2B1CB6D04369B2 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECD9C02C8864B4B10473B631 /* Reminder.swift */; };
 		975D803277F8B00B8AB1AA6B /* CalendarGridTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D74E6069C52F83E5B001849 /* CalendarGridTests.swift */; };
@@ -99,6 +102,7 @@
 		BC5706B07A013E0706F12E5F /* RemindersService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F1400EBAE4528B0D3405FC /* RemindersService.swift */; };
 		BF7521B3EAA4281FD56B120C /* MonthWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13F9569E92F3C96B84BAEB48 /* MonthWidget.swift */; };
 		C05AD1C1945BC5A25169C81C /* LiveActivities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1750FA6F3E40F737442C86A8 /* LiveActivities.swift */; };
+		C1B3735B4A3019ECD1B6474D /* InvitationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5EC9AC3FBBBA07C0183CB5 /* InvitationsView.swift */; };
 		C53BC3435D9B96FE544BEF3C /* RecurrenceExceptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3A0C0380F3CDB3053AC4DA /* RecurrenceExceptionTests.swift */; };
 		C8FE1291F4B2609DEC8E6810 /* EventEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFB52CF3B93D7B1380ABA136 /* EventEditorView.swift */; };
 		CBFD1214F34A5523800A108C /* LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7633E8B108E8EF96EABC5FA2 /* LICENSE.txt */; };
@@ -167,6 +171,7 @@
 /* Begin PBXFileReference section */
 		02322BB10E5B16F5162B5394 /* NeutrinoCalendarWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NeutrinoCalendarWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		02DBBC00062227FF04319D71 /* TagField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagField.swift; sourceTree = "<group>"; };
+		04AC79C1763AD6C19C7DCAE0 /* InvitationsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationsService.swift; sourceTree = "<group>"; };
 		067E87FA2C75EC745A3F82FA /* TasksService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksService.swift; sourceTree = "<group>"; };
 		06F09C55970CC10BED9DB140 /* NeutrinoCalendarTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NeutrinoCalendarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		07311225D043889A54F6A540 /* TaskOccurrences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskOccurrences.swift; sourceTree = "<group>"; };
@@ -176,6 +181,7 @@
 		0A14F821F815BC8BE459D4FD /* FeatureFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureFlags.swift; sourceTree = "<group>"; };
 		0B640AC312063BA4DD3BCBC5 /* NeutrinoCalendar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NeutrinoCalendar.entitlements; sourceTree = "<group>"; };
 		0BDA591DB09CBC2BA03D1B6C /* GeofenceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeofenceMonitor.swift; sourceTree = "<group>"; };
+		0F5EC9AC3FBBBA07C0183CB5 /* InvitationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationsView.swift; sourceTree = "<group>"; };
 		13F9569E92F3C96B84BAEB48 /* MonthWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthWidget.swift; sourceTree = "<group>"; };
 		14BCF32FA6983DA545B86C03 /* NeutrinoCalendar.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NeutrinoCalendar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		150DFA50DDF60C916D2FCCED /* CalendarTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTask.swift; sourceTree = "<group>"; };
@@ -187,6 +193,7 @@
 		1E37216B50DD25F28A871BD1 /* DriveFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveFile.swift; sourceTree = "<group>"; };
 		20EDA0EACE6992F2FC049EE0 /* EventDayRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDayRange.swift; sourceTree = "<group>"; };
 		21A9EFBB2401A485FDF66F63 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		23D71D5D0CB752EB00940AF1 /* Invitation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Invitation.swift; sourceTree = "<group>"; };
 		248A092CAEDBF458C048DFB9 /* recurrence_vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = recurrence_vectors.json; sourceTree = "<group>"; };
 		25EC287AD098F2363353CBC2 /* ICSImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICSImport.swift; sourceTree = "<group>"; };
 		2BDBE39A09E5AF86D54C97C1 /* SiriSpotlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriSpotlightTests.swift; sourceTree = "<group>"; };
@@ -239,6 +246,7 @@
 		952F7F2974A543860071B346 /* CalendarsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarsSettingsView.swift; sourceTree = "<group>"; };
 		95887CC71A4119EDB538AD12 /* YearView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearView.swift; sourceTree = "<group>"; };
 		97DADC173A518E117AA97434 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		988275DF748CC2E454DAA63E /* InvitationsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationsTests.swift; sourceTree = "<group>"; };
 		99CB2BCFAF755BBC1FDE6531 /* ReminderNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderNotifications.swift; sourceTree = "<group>"; };
 		9B85BBF3019849DB6C249586 /* EventDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDetailView.swift; sourceTree = "<group>"; };
 		9D470F1578B9F6030E702F38 /* PlacesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacesService.swift; sourceTree = "<group>"; };
@@ -320,6 +328,7 @@
 				402CB7B696143E158856C7A5 /* EventsService.swift */,
 				0BDA591DB09CBC2BA03D1B6C /* GeofenceMonitor.swift */,
 				AF33A84D899B5E3D412B109F /* HolidayEngine.swift */,
+				04AC79C1763AD6C19C7DCAE0 /* InvitationsService.swift */,
 				1750FA6F3E40F737442C86A8 /* LiveActivities.swift */,
 				E50132B32E15DE6E105910CB /* PendingWrites.swift */,
 				39BAD4C32602EF828DCE79D3 /* PlaceSearch.swift */,
@@ -369,6 +378,7 @@
 				9B85BBF3019849DB6C249586 /* EventDetailView.swift */,
 				CFB52CF3B93D7B1380ABA136 /* EventEditorView.swift */,
 				BC947A8E718E9A7AF73F2948 /* EventFormatting.swift */,
+				0F5EC9AC3FBBBA07C0183CB5 /* InvitationsView.swift */,
 				DA0456C1D1782797E93A7EA0 /* MonthView.swift */,
 				2DB46C8A655EED005626B2B9 /* PlacePickerView.swift */,
 				E94C57EA1DA8F4277C7799B2 /* RecurrenceScopeDialog.swift */,
@@ -437,6 +447,7 @@
 				CA7859506E2C5909CB080A08 /* EventDraft.swift */,
 				FD1A61A7673FE9BEEFE4143B /* GeofencePlan.swift */,
 				25EC287AD098F2363353CBC2 /* ICSImport.swift */,
+				23D71D5D0CB752EB00940AF1 /* Invitation.swift */,
 				7874794D6B82E34A1C395BB8 /* NotificationPlan.swift */,
 				1C1C7349A57E84E17BFF7AC8 /* RecurrenceExpander.swift */,
 				C72B1C59D6DB9D4389EFAE89 /* RecurrenceScope.swift */,
@@ -468,6 +479,7 @@
 				5A281BD4B657497CE07EBFAC /* EventsServiceTests.swift */,
 				ED0A23FB4776BF085580086F /* GeofencingTests.swift */,
 				BE0084112F65F411043CF690 /* ICSImportTests.swift */,
+				988275DF748CC2E454DAA63E /* InvitationsTests.swift */,
 				496AD4C372FDBCEA42A1058D /* LayoutDensityTests.swift */,
 				6AFE02B952CB2AAD6B2E0C1E /* NotificationPlanTests.swift */,
 				FC3A0C0380F3CDB3053AC4DA /* RecurrenceExceptionTests.swift */,
@@ -733,6 +745,9 @@
 				EF37AC8C6E20A40D751E9E89 /* HexColor.swift in Sources */,
 				BAD6B31B935D3661F1BDAC2D /* HolidayEngine.swift in Sources */,
 				48FB42694392374412E40F9E /* ICSImport.swift in Sources */,
+				93D173AD4D9E0771790971DB /* Invitation.swift in Sources */,
+				14C58A6B4E0EE8AC68C20199 /* InvitationsService.swift in Sources */,
+				C1B3735B4A3019ECD1B6474D /* InvitationsView.swift in Sources */,
 				175C2F5368539AFDF8736052 /* LayoutDensity.swift in Sources */,
 				C05AD1C1945BC5A25169C81C /* LiveActivities.swift in Sources */,
 				D41295B143A6093573A42A45 /* MonthView.swift in Sources */,
@@ -791,6 +806,7 @@
 				5EBF4EA6CF088726E7A41451 /* EventsServiceTests.swift in Sources */,
 				E285F29BAC7745C07F071387 /* GeofencingTests.swift in Sources */,
 				072F7F6BDD0967E080C96152 /* ICSImportTests.swift in Sources */,
+				118C912F6FB4E209FF28A2A6 /* InvitationsTests.swift in Sources */,
 				DD50BED57084E2E59D26442D /* LayoutDensityTests.swift in Sources */,
 				EF9D4686EB30A98AAACCB56F /* NotificationPlanTests.swift in Sources */,
 				C53BC3435D9B96FE544BEF3C /* RecurrenceExceptionTests.swift in Sources */,

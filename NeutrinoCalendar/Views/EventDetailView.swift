@@ -7,6 +7,7 @@ import SwiftUI
 struct EventDetailView: View {
     @EnvironmentObject var events: EventsService
     @EnvironmentObject var reminders: RemindersService
+    @EnvironmentObject var invitations: InvitationsService
     @Environment(\.dismiss) private var dismiss
 
     /// Held as state so an edit can show its result here without a round trip.
@@ -86,8 +87,21 @@ struct EventDetailView: View {
                     Text("Synced from \(badge). Edit it there: changes can't be sent back to \(badge) yet.")
                 } else if event.source == .holidays {
                     Text("A public holiday, worked out on this iPhone from the holiday calendar you added.")
+                } else if let invitation = event.invitation {
+                    Text("\(invitation.organizerName) (\(invitation.organizerEmail)) invited you. Only they can change it.")
                 } else if events.rules.isReadOnly(event) {
                     Text("This calendar is read-only, so its events can't be changed.")
+                }
+            }
+
+            if let invitation = event.invitation {
+                Section("Are You Going?") {
+                    AnswerButtons(reply: invitation.reply, isBusy: invitations.answering != nil) { reply in
+                        Task { await answer(invitation, reply) }
+                    }
+                    if let error = invitations.error {
+                        Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                    }
                 }
             }
 
@@ -108,8 +122,18 @@ struct EventDetailView: View {
             if !event.attendees.isEmpty {
                 Section("Guests (\(event.attendees.count))") {
                     ForEach(event.attendees, id: \.self) { email in
-                        Label(email, systemImage: "person.circle")
-                            .textSelection(.enabled)
+                        let guest = event.guests.first { $0.email.caseInsensitiveCompare(email) == .orderedSame }
+                        HStack {
+                            Label(email, systemImage: "person.circle")
+                                .textSelection(.enabled)
+                            if let guest {
+                                Spacer(minLength: 8)
+                                Text(guest.summary)
+                                    .font(.footnote)
+                                    .foregroundStyle(guest.failed ? Color.orange : .secondary)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
                     }
                 }
             }
@@ -157,6 +181,17 @@ struct EventDetailView: View {
             return
         }
         occurrence = EventOccurrence(event: saved, start: saved.start, end: saved.end)
+    }
+
+    /// Sends the user's answer. A no takes the event out of their calendar, so its screen closes.
+    private func answer(_ invitation: EventInvitedBy, _ reply: InvitationReply) async {
+        guard await invitations.answer(invitation.invitationId, reply) else { return }
+        await events.pullChanges()
+        if reply == .declined { return dismiss() }
+        var event = occurrence.event
+        event.invitation?.reply = reply
+        occurrence = EventOccurrence(event: event, start: occurrence.start, end: occurrence.end,
+                                     series: occurrence.series, originalStart: occurrence.originalStart)
     }
 
     // MARK: - Reminders

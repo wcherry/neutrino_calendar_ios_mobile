@@ -24,6 +24,7 @@ struct EventEditorView: View {
     @EnvironmentObject var events: EventsService
     @EnvironmentObject var tasks: TasksService
     @EnvironmentObject var calendars: CalendarsService
+    @EnvironmentObject var invitations: InvitationsService
     @Environment(\.dismiss) private var dismiss
 
     let mode: Mode
@@ -184,10 +185,13 @@ struct EventEditorView: View {
                         .autocorrectionDisabled()
                         .submitLabel(.done)
                         .onSubmit(addGuest)
+                    if canInvite, !draft.uninvited.isEmpty {
+                        Toggle("Send Invitations", isOn: $draft.inviteGuests)
+                    }
                 } header: {
                     Text("Guests")
                 } footer: {
-                    Text("Guests are saved with the event, but aren't invited or notified yet.")
+                    Text(guestsNote)
                 }
 
                 Section("Notes") {
@@ -235,6 +239,17 @@ struct EventEditorView: View {
                                overwrite: { Task { await save(overwrite: true) } },
                                discard: { Task { await discard() } })
         }
+    }
+
+    /// Everyone is invited to a whole series, never to one occurrence of it.
+    private var canInvite: Bool { invitations.isSupported && scope != .this }
+
+    private var guestsNote: String {
+        if canInvite, draft.inviteGuests {
+            return "Invites \(ListFormatter.localizedString(byJoining: draft.uninvited)). Guests without a Neutrino account get an email."
+        }
+        if !draft.invited.isEmpty { return "Guests you invited are told when you change or delete this." }
+        return "Guests are saved with the event, but not told about it."
     }
 
     private var deleteLabel: String { "Delete Event" }
@@ -316,7 +331,7 @@ struct EventEditorView: View {
     }
 
     private func addGuest() {
-        if draft.addAttendee(newGuest) {
+        if draft.addTypedGuest(newGuest) {
             newGuest = ""
         } else if !newGuest.trimmingCharacters(in: .whitespaces).isEmpty {
             error = "“\(newGuest)” isn't an email address, or is already a guest."
@@ -331,6 +346,8 @@ struct EventEditorView: View {
         isSaving = true
         error = nil
         defer { isSaving = false }
+        // An older server would take it and tell nobody.
+        if !canInvite { draft.inviteGuests = false }
         do {
             let saved: CalendarEvent
             if let occurrence {

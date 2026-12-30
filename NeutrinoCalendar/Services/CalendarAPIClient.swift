@@ -96,6 +96,16 @@ final class CalendarAPIClient {
         return response.events
     }
 
+    /// Invitations to events still to come, soonest first, answered ones included.
+    func invitations() async throws -> [Invitation] {
+        let response: ListInvitationsResponse = try await get("/api/v1/calendar/invitations")
+        return response.invitations
+    }
+
+    func answerInvitation(id: String, _ reply: InvitationReply) async throws {
+        _ = try await send("POST", "/api/v1/calendar/invitations/\(id)/reply", body: InvitationReplyRequest(reply: reply))
+    }
+
     func attachments(forEvent eventID: String) async throws -> [EventAttachment] {
         let response: ListAttachmentsResponse = try await get("/api/v1/calendar/events/\(eventID)/attachments")
         return response.attachments

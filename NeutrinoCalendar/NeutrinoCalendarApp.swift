@@ -22,6 +22,7 @@ struct NeutrinoCalendarApp: App {
     @StateObject private var keyProvisioning: KeyProvisioningService
     @StateObject private var calendars: CalendarsService
     @StateObject private var places: PlacesService
+    @StateObject private var invitations: InvitationsService
     @StateObject private var geofences: GeofenceMonitor
 
     @Environment(\.scenePhase) private var scenePhase
@@ -43,6 +44,7 @@ struct NeutrinoCalendarApp: App {
         _attachmentFiles = StateObject(wrappedValue: services.attachmentFiles)
         _keyProvisioning = StateObject(wrappedValue: services.keyProvisioning)
         _calendars = StateObject(wrappedValue: services.calendars)
+        _invitations = StateObject(wrappedValue: services.invitations)
         _places = StateObject(wrappedValue: services.places)
         _geofences = StateObject(wrappedValue: services.geofences)
 
@@ -67,6 +69,7 @@ struct NeutrinoCalendarApp: App {
                 .environmentObject(keyProvisioning)
                 .environmentObject(calendars)
                 .environmentObject(places)
+                .environmentObject(invitations)
                 .environmentObject(geofences)
                 // A Spotlight result opens its event.
                 .onContinueUserActivity(CSSearchableItemActionType) { activity in
@@ -184,6 +187,7 @@ private struct RootContentView: View {
                 remindersService.reset()
                 tasksService.reset()
                 AppServices.shared.calendars.reset()
+                AppServices.shared.invitations.reset()
                 // The next account must not be alerted at this one's places either.
                 AppServices.shared.places.reset()
                 AppServices.shared.geofences.stop()

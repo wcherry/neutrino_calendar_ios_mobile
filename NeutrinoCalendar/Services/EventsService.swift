@@ -447,6 +447,8 @@ final class EventsService: ObservableObject {
             request.recurrenceRule = nil
             // One occurrence can't move calendar on its own; the server refuses it (400).
             request.calendarId = nil
+            // Nor can anyone be invited to just one (400).
+            request.inviteGuests = nil
             guard request != UpdateEventRequest() else { return occurrence.event }
             let saved = try await client.editOccurrence(series: series.id, originalStart: at, request)
             invalidate()

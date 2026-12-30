@@ -37,7 +37,7 @@ work and what needs a server epic first.
 | Reminder delivery | ❌ | `reminder_engine` only logs "REMINDER FIRED" and stamps `notified_at`. There is no email, push or APNs |
 | ICS import/export | ❌ | Designed in `calendar-reminder-app.md` but not implemented |
 | Change feed | ❌ | There is no calendar sync token or delta endpoint, and no calendar channel on the file-events relay |
-| Sharing | ❌ | Events are single-owner. Attendees are stored but not invited or notified |
+| Sharing | ❌ | Events are single-owner. Guests can be invited and reply (Epic 19) |
 | OAuth client | ✅ | `neutrino-calendar-ios`, seeded by migration 00135 |
 | Encryption | ⚠️ | Events are stored **plaintext** server-side, unlike Notes. See the open decisions below |
 
@@ -501,12 +501,15 @@ Goal: Calendar shows up everywhere iOS shows a calendar.
 
 Reuse Neutrino's sharing model.
 
-### ⬜ Epic 19 — Invitations
+### ✅ Epic 19 — Invitations
 
-* ⬜ Invite Neutrino users (directory lookup, as the Notes share sheet does)
-* ⬜ RSVP: accept, tentative or decline
-* ⬜ Email invites to external attendees (iMIP)
-* ⬜ **Backend:** attendee status, notifications, invite delivery. Only emails are stored today
+Design: `neutrino/agent_docs/calendar-invitations.md`.
+
+* ✅ Send Invitations in the event form: on for guests typed there, off for ones from a shared file.
+  Hidden for one occurrence of a series, and on a server too old to invite anyone
+* ✅ Yes, maybe or no, from the Invitations list or the event; a banner while one waits
+* ✅ The organiser sees each guest's reply. Guests without an account get an email from the server
+* ⬜ Pick guests from the directory, as the Notes share sheet does
 
 ⸻
 
