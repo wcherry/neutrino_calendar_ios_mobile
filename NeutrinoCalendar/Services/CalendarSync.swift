@@ -23,8 +23,9 @@ enum CalendarSignal {
         return json["originClientId"] as? String != ownClientID
     }
 
-    /// `https://host` -> `wss://host/api/v1/drive/notifications/ws?token=…`, and `http` -> `ws`.
-    static func socketURL(baseURL: String, token: String) -> URL? {
+    /// `https://host` -> `wss://host/api/v1/drive/notifications/ws`, and `http` -> `ws`. The token
+    /// goes in a header: addresses end up in logs.
+    static func socketRequest(baseURL: String, token: String) -> URLRequest? {
         guard var components = URLComponents(string: baseURL) else { return nil }
         switch components.scheme?.lowercased() {
         case "https": components.scheme = "wss"
@@ -32,10 +33,10 @@ enum CalendarSignal {
         default:      return nil
         }
         components.path = "/api/v1/drive/notifications/ws"
-        // Already encoded on purpose: the server slices the token out of the raw query and never
-        // percent-decodes it. A JWT is base64url, so nothing in it needs escaping.
-        components.percentEncodedQuery = "token=\(token)"
-        return components.url
+        guard let url = components.url else { return nil }
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        return request
     }
 }
 
@@ -92,12 +93,12 @@ final class CalendarSignalsClient {
         Task { [weak self] in
             guard let self, self.isRunning else { return }
             guard let token = await self.token(),
-                  let url = CalendarSignal.socketURL(baseURL: self.baseURL(), token: token) else {
+                  let request = CalendarSignal.socketRequest(baseURL: self.baseURL(), token: token) else {
                 self.logger.error("no token or bad URL; not connecting")
                 return
             }
             guard self.isRunning, self.task == nil else { return }
-            let task = URLSession.shared.webSocketTask(with: url)
+            let task = URLSession.shared.webSocketTask(with: request)
             self.task = task
             task.resume()
             self.receive(on: task)
