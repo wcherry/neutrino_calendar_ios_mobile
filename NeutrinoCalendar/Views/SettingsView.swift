@@ -2,6 +2,7 @@ import SwiftUI
 import NeutrinoCore
 import NeutrinoAuth
 import NeutrinoCrypto
+import NeutrinoUI
 
 struct SettingsView: View {
     @EnvironmentObject var authService: AuthService
@@ -30,7 +31,7 @@ struct SettingsView: View {
     var body: some View {
         List {
             Section("Account") {
-                LabeledContent("Server", value: NeutrinoStorage.serverHost)
+                ServerRow()
             }
 
             Section {
