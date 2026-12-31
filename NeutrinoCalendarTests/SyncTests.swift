@@ -438,10 +438,11 @@ final class CalendarSignalTests: XCTestCase {
     }
 
     func testSocketURL() {
-        XCTAssertEqual(CalendarSignal.socketURL(baseURL: "https://getneutrino.app", token: "a.b-c_d")?.absoluteString,
-                       "wss://getneutrino.app/api/v1/drive/notifications/ws?token=a.b-c_d")
-        XCTAssertEqual(CalendarSignal.socketURL(baseURL: "http://localhost:8181", token: "t")?.absoluteString,
-                       "ws://localhost:8181/api/v1/drive/notifications/ws?token=t")
-        XCTAssertNil(CalendarSignal.socketURL(baseURL: "ftp://x", token: "t"))
+        let request = CalendarSignal.socketRequest(baseURL: "https://getneutrino.app", token: "a.b-c_d")
+        XCTAssertEqual(request?.url?.absoluteString, "wss://getneutrino.app/api/v1/drive/notifications/ws")
+        XCTAssertEqual(request?.value(forHTTPHeaderField: "Authorization"), "Bearer a.b-c_d")
+        XCTAssertEqual(CalendarSignal.socketRequest(baseURL: "http://localhost:8181", token: "t")?.url?.absoluteString,
+                       "ws://localhost:8181/api/v1/drive/notifications/ws")
+        XCTAssertNil(CalendarSignal.socketRequest(baseURL: "ftp://x", token: "t"))
     }
 }
