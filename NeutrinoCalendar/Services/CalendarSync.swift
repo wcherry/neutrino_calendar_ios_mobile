@@ -9,8 +9,8 @@ import NeutrinoCore
 /// (`src/shared/drive_events/` in `neutrino`): `{"type":"calendar.changed","originClientId":…}`.
 ///
 /// A doorbell, not a delivery: it says only that something changed, and the app pulls the
-/// changes itself. The same socket carries `drive.changed` signals and inbox records, which
-/// carry no `type`; both are ignored here.
+/// changes itself. The same socket carries `drive.changed` signals, ignored here, and inbox
+/// records, which carry no `type`; those about invitations count as a change.
 enum CalendarSignal {
     static let type = "calendar.changed"
 
@@ -19,8 +19,13 @@ enum CalendarSignal {
     static func isRemoteChange(_ text: String, ownClientID: String) -> Bool {
         guard let data = text.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              json["type"] as? String == type else { return false }
+              json["type"] as? String == type || isInvitationNews(json) else { return false }
         return json["originClientId"] as? String != ownClientID
+    }
+
+    /// An inbox record about an invitation: one arrived, was withdrawn, or was answered.
+    private static func isInvitationNews(_ json: [String: Any]) -> Bool {
+        (json["eventType"] as? String)?.hasPrefix("event_") == true
     }
 
     /// `https://host` -> `wss://host/api/v1/drive/notifications/ws`, and `http` -> `ws`. The token
@@ -170,6 +175,7 @@ final class CalendarSync: ObservableObject {
     private let tasks: TasksService
     private let calendars: CalendarsService?
     private let places: PlacesService?
+    private let invitations: InvitationsService?
     private let surfaces: SystemSurfaces?
     private var cancellables: Set<AnyCancellable> = []
     private var wasOnline = true
@@ -181,6 +187,7 @@ final class CalendarSync: ObservableObject {
     init(client: CalendarAPIClient, signals: CalendarSignalsClient, pending: PendingWrites,
          events: EventsService, reminders: RemindersService, tasks: TasksService,
          calendars: CalendarsService? = nil, places: PlacesService? = nil,
+         invitations: InvitationsService? = nil,
          surfaces: SystemSurfaces? = nil) {
         self.client = client
         self.signals = signals
@@ -190,6 +197,7 @@ final class CalendarSync: ObservableObject {
         self.tasks = tasks
         self.calendars = calendars
         self.places = places
+        self.invitations = invitations
         self.surfaces = surfaces
         events.pending = pending
         reminders.pending = pending
@@ -255,6 +263,7 @@ final class CalendarSync: ObservableObject {
         // Calendars aren't in the changes feed, and there are few: listed again every time.
         await calendars?.reload()
         await events.pullChanges()
+        await invitations?.reload()
         await reminders.reload()
         // Tasks and places load at launch, not only when the Tasks tab opens: tasks are drawn
         // on the calendar, and arrival alerts are planned from both. The places are ciphertext

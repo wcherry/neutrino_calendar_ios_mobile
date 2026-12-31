@@ -148,9 +148,10 @@ struct CalendarRules: Equatable {
         event.source == .holidays || calendar(of: event)?.readOnly == true
     }
 
-    /// Whether the event can be edited or deleted here.
+    /// Whether the event can be edited or deleted here. An event somebody else invited the user to
+    /// is theirs to change; saying no takes it out of the calendar.
     func isEditable(_ event: CalendarEvent) -> Bool {
-        event.source == .local && !isReadOnly(event)
+        event.source == .local && event.invitation == nil && !isReadOnly(event)
     }
 
     /// The calendar's colour, or nil for an event in no known calendar, which is drawn as every

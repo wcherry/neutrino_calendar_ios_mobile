@@ -20,6 +20,7 @@ struct ContentView: View {
                 CalendarHomeView()
                     .safeAreaInset(edge: .bottom, spacing: 0) {
                         VStack(spacing: 0) {
+                            InvitationsBanner()
                             FocusFilterBanner()
                             PendingWritesBanner()
                         }
@@ -71,6 +72,7 @@ struct ContentView: View {
                                             cacheURL: FileManager.default.temporaryDirectory.appendingPathComponent("preview-calendars.json")))
         .environmentObject(PlacesService(client: CalendarAPIClient(token: { nil })))
         .environmentObject(GeofenceMonitor())
+        .environmentObject(InvitationsService(client: CalendarAPIClient(token: { nil })))
         .environmentObject(NetworkMonitor(autoStart: false))
         .environmentObject(PendingWrites(fileURL: FileManager.default.temporaryDirectory.appendingPathComponent("preview-pending.json")))
 }

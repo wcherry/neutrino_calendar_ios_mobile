@@ -17,6 +17,8 @@ struct CreateEventRequest: Encodable, Equatable {
     var calendarId: String? = nil
     /// Absent, busy.
     var availability: EventAvailability? = nil
+    /// Invite the guests. Absent, they are only a list, and nobody is told anything.
+    var inviteGuests: Bool? = nil
 }
 
 /// `UpdateEventRequest`: every field optional, and an absent one is left alone.
@@ -38,6 +40,8 @@ struct UpdateEventRequest: Encodable, Equatable {
     /// Moves the event, a series with its exceptions. One occurrence can't move on its own.
     var calendarId: String?
     var availability: EventAvailability?
+    /// Invite guests who have not been. Not for one occurrence.
+    var inviteGuests: Bool?
 }
 
 // MARK: - EventDraft
@@ -60,6 +64,12 @@ struct EventDraft: Equatable {
     /// The calendar it goes in. Nil for a new event means the default calendar.
     var calendarId: String?
     var availability: EventAvailability = .busy
+    /// Guests already invited, in lower case.
+    private(set) var invited: Set<String> = []
+    /// Guests typed into this form, in lower case.
+    private var typed: Set<String> = []
+    /// Whether to invite, once the user has said; see `inviteGuests`.
+    private var inviteChoice: Bool?
 
     /// An hour, the length a new event gets, as on the web.
     static let defaultLength: TimeInterval = 60 * 60
@@ -114,6 +124,7 @@ struct EventDraft: Equatable {
         attendees = event.attendees
         calendarId = event.calendarId
         availability = event.availability
+        invited = Set(event.guests.filter { !$0.failed }.map { $0.email.lowercased() })
     }
 
     /// The form for editing the occurrences of `occurrence` that `scope` names:
@@ -214,6 +225,24 @@ struct EventDraft: Equatable {
         return true
     }
 
+    /// Adds a guest typed into the form.
+    @discardableResult
+    mutating func addTypedGuest(_ raw: String) -> Bool {
+        guard addAttendee(raw), let added = attendees.last else { return false }
+        typed.insert(added.lowercased())
+        return true
+    }
+
+    /// Guests that saving would invite, if `inviteGuests`.
+    var uninvited: [String] { attendees.filter { !invited.contains($0.lowercased()) } }
+
+    /// On by itself only when every guest not invited yet was typed here: the rest may have come
+    /// from a shared file, and inviting those would mail people the user never chose to.
+    var inviteGuests: Bool {
+        get { !uninvited.isEmpty && (inviteChoice ?? uninvited.allSatisfy { typed.contains($0.lowercased()) }) }
+        set { inviteChoice = newValue }
+    }
+
     /// The server takes any string; this only stops a typo like "ada" becoming a guest.
     static func looksLikeEmail(_ s: String) -> Bool {
         let parts = s.split(separator: "@", omittingEmptySubsequences: false)
@@ -246,7 +275,8 @@ struct EventDraft: Equatable {
             timezone: wireTimeZone,
             calendarId: calendarId,
             // Busy is the server's default, so it isn't sent.
-            availability: availability == .busy ? nil : availability
+            availability: availability == .busy ? nil : availability,
+            inviteGuests: inviteGuests ? true : nil
         )
     }
 
@@ -268,6 +298,7 @@ struct EventDraft: Equatable {
         if attendees != original.attendees { request.attendees = attendees }
         if let calendarId, calendarId != original.calendarId { request.calendarId = calendarId }
         if availability != original.availability { request.availability = availability }
+        if inviteGuests { request.inviteGuests = true }
         return request
     }
 
@@ -305,6 +336,8 @@ extension CalendarEvent {
                   source: event.source,
                   timezone: draft.wireTimeZone,
                   calendarId: draft.calendarId ?? event.calendarId,
-                  availability: draft.availability)
+                  availability: draft.availability,
+                  guests: event.guests,
+                  invitation: event.invitation)
     }
 }

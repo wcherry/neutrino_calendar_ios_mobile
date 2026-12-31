@@ -434,6 +434,8 @@ final class CalendarSignalTests: XCTestCase {
         XCTAssertFalse(CalendarSignal.isRemoteChange(#"{"type":"drive.changed","originClientId":null}"#, ownClientID: "me"))
         XCTAssertFalse(CalendarSignal.isRemoteChange(#"{"id":"n1","eventType":"file_shared"}"#, ownClientID: "me"),
                        "an inbox record")
+        XCTAssertTrue(CalendarSignal.isRemoteChange(#"{"id":"n1","eventType":"event_invited"}"#, ownClientID: "me"),
+                      "an invitation")
         XCTAssertFalse(CalendarSignal.isRemoteChange("not json", ownClientID: "me"))
     }
 

@@ -23,6 +23,7 @@ final class AppServices {
     let keyProvisioning: KeyProvisioningService
     let surfaces: SystemSurfaces
     let calendars: CalendarsService
+    let invitations: InvitationsService
     private var cancellables: Set<AnyCancellable> = []
     let places: PlacesService
     let geofences: GeofenceMonitor
@@ -40,6 +41,7 @@ final class AppServices {
         // Hidden calendars, colours and holidays, from the last list kept on disk until the
         // server's arrives; and tasks with a due date, drawn on the calendar.
         calendars = CalendarsService(client: client)
+        invitations = InvitationsService(client: client)
         attachmentFiles = AttachmentFiles(client: client)
         keyProvisioning = KeyProvisioningService(authService: auth)
         surfaces = SystemSurfaces(events: events, isSignedIn: { [weak auth] in auth?.isAuthenticated == true })
@@ -74,7 +76,7 @@ final class AppServices {
         })
         sync = CalendarSync(client: client, signals: signals, pending: PendingWrites(),
                             events: events, reminders: reminders, tasks: tasks, calendars: calendars,
-                            places: places, surfaces: surfaces)
+                            places: places, invitations: invitations, surfaces: surfaces)
         calendars.$calendars
             .sink { [weak events] list in Task { await events?.setCalendars(list) } }
             .store(in: &cancellables)

@@ -9,6 +9,8 @@ import SwiftUI
 struct CalendarHomeView: View {
     @EnvironmentObject var events: EventsService
     @EnvironmentObject var router: AppRouter
+    @EnvironmentObject var invitations: InvitationsService
+    @State private var showingInvitations = false
     @AppStorage(CalendarMode.storageKey) private var mode: CalendarMode = .month
     @State private var jumping = false
     @State private var creating: EventEditorView.Mode?
@@ -29,6 +31,7 @@ struct CalendarHomeView: View {
                 }
             }
             .sheet(isPresented: $jumping) { JumpToDateSheet() }
+            .sheet(isPresented: $showingInvitations) { InvitationsView() }
             .sheet(item: $creating) { EventEditorView(mode: $0) }
             // Loads whatever the mode now covers: a new mode, a new focus, or a cache thrown away
             // after an edit elsewhere.
@@ -167,6 +170,9 @@ struct CalendarHomeView: View {
             Menu {
                 Picker("View", selection: $mode) {
                     ForEach(CalendarMode.allCases) { Label($0.label, systemImage: $0.symbol).tag($0) }
+                }
+                if !invitations.invitations.isEmpty {
+                    Button { showingInvitations = true } label: { Label("Invitations", systemImage: "envelope") }
                 }
             } label: {
                 Label("View: \(mode.label)", systemImage: mode.symbol)
