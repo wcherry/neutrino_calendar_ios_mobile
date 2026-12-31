@@ -54,6 +54,7 @@
 		765A7E7BAAF9CE6403CFA4F3 /* RemindersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915FD92FC8610DB35F3A8B21 /* RemindersTests.swift */; };
 		77A6C6B469F1185638B8B331 /* EventDayRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20EDA0EACE6992F2FC049EE0 /* EventDayRange.swift */; };
 		784A3DDD5D2FC65E8E455585 /* SmartAddTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFDF4594D21CDFB2F00656B /* SmartAddTests.swift */; };
+		7ADBE04D118F359740B32270 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B76DCDC51E134FA804A46C36 /* PrivacyInfo.xcprivacy */; };
 		7B41232D990D448BC73F2BAA /* EventLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF7ACFE168D58CE62E78595 /* EventLiveActivity.swift */; };
 		7BDC20B6A2CB8D163F024473 /* CalendarTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150DFA50DDF60C916D2FCCED /* CalendarTask.swift */; };
 		7FD9A1735D851340830F7490 /* RecurrenceRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86788AFAA2E18F0B6099FD11 /* RecurrenceRuleTests.swift */; };
@@ -114,6 +115,7 @@
 		D82058D4E6E9E6225EC23948 /* AvailabilityFill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D7069D39437C0DB239E0C5 /* AvailabilityFill.swift */; };
 		DAA72EC4AC47B5F42793AC7B /* AgendaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B493F60BF139879634CD1FE /* AgendaView.swift */; };
 		DAE06E7862346A1BE97C8AD1 /* TaskPlace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7B4B7AD687DEE5DDD7B47B /* TaskPlace.swift */; };
+		DC2C371B90894CB7D52A8E3F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3C3F3A6D2488486A0533EEFD /* PrivacyInfo.xcprivacy */; };
 		DD50BED57084E2E59D26442D /* LayoutDensityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496AD4C372FDBCEA42A1058D /* LayoutDensityTests.swift */; };
 		E285F29BAC7745C07F071387 /* GeofencingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0A23FB4776BF085580086F /* GeofencingTests.swift */; };
 		E4BE9F54374ED03A640832AE /* PlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39BAD4C32602EF828DCE79D3 /* PlaceSearch.swift */; };
@@ -193,6 +195,7 @@
 		2F66D1C187A796E5CBEC8CFC /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 		38D7069D39437C0DB239E0C5 /* AvailabilityFill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvailabilityFill.swift; sourceTree = "<group>"; };
 		39BAD4C32602EF828DCE79D3 /* PlaceSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceSearch.swift; sourceTree = "<group>"; };
+		3C3F3A6D2488486A0533EEFD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3D505F196F67BEC5478E0AE9 /* CalendarWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgets.swift; sourceTree = "<group>"; };
 		3D9355601517003581DBE48B /* AttachmentFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentFiles.swift; sourceTree = "<group>"; };
 		3FD504B7D89260FD58455A3B /* repeat_rule_vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = repeat_rule_vectors.json; sourceTree = "<group>"; };
@@ -252,6 +255,7 @@
 		B09F49EEF828DDB98D349D7E /* RecurrenceVectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurrenceVectorTests.swift; sourceTree = "<group>"; };
 		B16693C09CE138A29CFABC67 /* EventFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventFormattingTests.swift; sourceTree = "<group>"; };
 		B555E1CB7D067C0803D31D3A /* CalendarSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSync.swift; sourceTree = "<group>"; };
+		B76DCDC51E134FA804A46C36 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BC947A8E718E9A7AF73F2948 /* EventFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventFormatting.swift; sourceTree = "<group>"; };
 		BE0084112F65F411043CF690 /* ICSImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICSImportTests.swift; sourceTree = "<group>"; };
 		C30D169897B8076FDB81D7C7 /* WidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTests.swift; sourceTree = "<group>"; };
@@ -390,6 +394,7 @@
 				52ECFC092015E613479B752B /* Info.plist */,
 				0B640AC312063BA4DD3BCBC5 /* NeutrinoCalendar.entitlements */,
 				9F107C6753FB215BC748436F /* NeutrinoCalendarApp.swift */,
+				B76DCDC51E134FA804A46C36 /* PrivacyInfo.xcprivacy */,
 				D9599FEE6F6C49E9554C0982 /* Config */,
 				D7E23712B7C622CBD7E34F36 /* Intents */,
 				9E73E7EACF6DE63CF5435323 /* Models */,
@@ -538,6 +543,7 @@
 				A3B91E456C3DFFC6A983EFB7 /* Info.plist */,
 				13F9569E92F3C96B84BAEB48 /* MonthWidget.swift */,
 				952AFBA1842E066C0B24FD0D /* NeutrinoCalendarWidgets.entitlements */,
+				3C3F3A6D2488486A0533EEFD /* PrivacyInfo.xcprivacy */,
 				4B3C3D8A386616EFF37E5BED /* TodayWidget.swift */,
 				A16C5528EC06B0AC3DC6BE2F /* UpNextWidget.swift */,
 			);
@@ -577,6 +583,7 @@
 			buildConfigurationList = 5D9F7102447885FA3542AE04 /* Build configuration list for PBXNativeTarget "NeutrinoCalendarWidgets" */;
 			buildPhases = (
 				9FBFE0C84210898CC53DD95D /* Sources */,
+				498D5C802C83281702D733CC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -658,8 +665,17 @@
 			files = (
 				0A0A40C0E15320CE243BE85F /* Assets.xcassets in Resources */,
 				CBFD1214F34A5523800A108C /* LICENSE.txt in Resources */,
+				7ADBE04D118F359740B32270 /* PrivacyInfo.xcprivacy in Resources */,
 				BBD6E3CE5BBDE6BB0A888C78 /* THIRD-PARTY-LICENSES.txt in Resources */,
 				2D0CAF6BD5021FD313D6C903 /* date-holidays.umd.min.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		498D5C802C83281702D733CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC2C371B90894CB7D52A8E3F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
