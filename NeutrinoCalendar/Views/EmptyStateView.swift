@@ -11,6 +11,7 @@ struct EmptyStateView: View {
         VStack(spacing: 12) {
             Image(systemName: systemImage)
                 .font(.system(size: 48))
+                .accessibilityHidden(true)
                 .foregroundStyle(.secondary)
             Text(title)
                 .font(.title2.bold())

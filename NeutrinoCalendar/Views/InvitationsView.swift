@@ -1,4 +1,5 @@
 import SwiftUI
+import NeutrinoUI
 
 /// Yes, Maybe and No, with the answer already given marked.
 struct AnswerButtons: View {
@@ -88,7 +89,7 @@ struct InvitationsBanner: View {
             if !waiting.isEmpty {
                 Button { showing = true } label: {
                     HStack {
-                        Label(Self.title(waiting), systemImage: "envelope.badge").lineLimit(1)
+                        Label(Self.title(waiting), systemImage: "envelope.badge").lineLimitUnlessLarge(1)
                         Spacer(minLength: 8)
                         Image(systemName: "chevron.right").foregroundStyle(.secondary)
                     }

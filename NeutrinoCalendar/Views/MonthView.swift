@@ -6,6 +6,7 @@ import SwiftUI
 struct MonthView: View {
     @EnvironmentObject var events: EventsService
     @AppStorage(LayoutDensity.storageKey) private var compact = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var calendar: Calendar { events.calendar }
 
@@ -45,6 +46,7 @@ struct MonthView: View {
                                  dots: dots(for: day),
                                  compact: compact)
                         .onTapGesture { events.select(day) }
+                        .accessibilityAction { events.select(day) }
                 }
             }
         }
@@ -64,7 +66,7 @@ struct MonthView: View {
         DragGesture(minimumDistance: 30)
             .onEnded { value in
                 guard abs(value.translation.width) > abs(value.translation.height) else { return }
-                withAnimation(.easeInOut(duration: 0.2)) {
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
                     events.move(.month, by: value.translation.width < 0 ? 1 : -1)
                 }
             }
@@ -122,12 +124,20 @@ struct MonthDayCell: View {
     let dots: [MonthDot]
     let compact: Bool
 
+    @ScaledMetric(relativeTo: .callout) private var scale: CGFloat = 1
+
+    /// Grows with the text, as far as seven of them fit across a phone.
+    private var circle: CGFloat { compact ? min(28 * scale, 34) : min(32 * scale, 46) }
+
     var body: some View {
         VStack(spacing: 3) {
             Text(day.formatted(.dateTime.day()))
+                // Two digits stop fitting before the largest text size, and were cut to "…".
+                .lineLimit(1)
+                .minimumScaleFactor(0.3)
                 .font(.callout.weight(isToday || isSelected ? .semibold : .regular))
                 .foregroundStyle(numberColor)
-                .frame(width: compact ? 28 : 32, height: compact ? 28 : 32)
+                .frame(width: circle, height: circle)
                 .background {
                     if isSelected {
                         Circle().fill(isToday ? Color.accentColor : Color.primary)
@@ -151,7 +161,7 @@ struct MonthDayCell: View {
     private var numberColor: Color {
         if isSelected { return Color(.systemBackground) }
         if isToday { return .accentColor }
-        return inMonth ? .primary : .secondary.opacity(0.6)
+        return inMonth ? .primary : .primary.opacity(0.6)
     }
 
     private var accessibilityText: String {

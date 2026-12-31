@@ -25,6 +25,13 @@ struct SavedPlacesView: View {
                         newName = place.name
                         renaming = place
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint("Renames the place")
+                    .accessibilityAction {
+                        newName = place.name
+                        renaming = place
+                    }
                     .swipeActions {
                         Button(role: .destructive) { deleting = place } label: {
                             Label("Delete", systemImage: "trash")

@@ -1,4 +1,5 @@
 import SwiftUI
+import NeutrinoUI
 
 /// The Calendar tab: the same events as Day, Week, Month, Year or Agenda, with arrows that step by
 /// the view's own unit, a Today button, and a date picker behind the title for jumping anywhere.
@@ -258,7 +259,7 @@ struct EventRowView: View {
                         .font(.body.weight(.medium))
                         .strikethrough(occurrence.task?.done == true)
                         .foregroundStyle(occurrence.task?.done == true ? .secondary : .primary)
-                        .lineLimit(2)
+                        .lineLimitUnlessLarge(2)
                     if occurrence.isRepeating {
                         Image(systemName: "repeat")
                             .font(.caption)
@@ -278,7 +279,7 @@ struct EventRowView: View {
                     Label(location, systemImage: "mappin.and.ellipse")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .lineLimitUnlessLarge(1)
                 }
             }
         }
