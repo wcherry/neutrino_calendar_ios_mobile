@@ -7,6 +7,11 @@ struct YearView: View {
     @EnvironmentObject var events: EventsService
     let onSelectMonth: (Date) -> Void
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    /// Fewer months side by side as the text grows, so that their numbers can grow too.
+    private var columns: Int { textSize >= .accessibility3 ? 1 : textSize.isAccessibilitySize ? 2 : 3 }
+
     private var calendar: Calendar { events.calendar }
 
     var body: some View {
@@ -14,7 +19,7 @@ struct YearView: View {
         let firstMonth = calendar.date(from: year)!
         let months = (0..<12).map { calendar.date(byAdding: .month, value: $0, to: firstMonth)! }
         ScrollView {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3),
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columns),
                       spacing: 18) {
                 ForEach(months, id: \.self) { month in
                     Button {
@@ -44,6 +49,8 @@ private struct MiniMonth: View {
     let today: Date
     let calendar: Calendar
 
+    @ScaledMetric(relativeTo: .caption2) private var number: CGFloat = 8
+
     var body: some View {
         let isThisMonth = calendar.isDate(month, equalTo: today, toGranularity: .month)
         VStack(alignment: .leading, spacing: 4) {
@@ -55,9 +62,11 @@ private struct MiniMonth: View {
                     let inMonth = calendar.isDate(day, equalTo: month, toGranularity: .month)
                     let isToday = inMonth && day == today
                     Text(inMonth ? day.formatted(.dateTime.day()) : "")
-                        .font(.system(size: 8, weight: isToday ? .bold : .regular))
+                        .font(.system(size: number, weight: isToday ? .bold : .regular))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                         .foregroundStyle(isToday ? Color(.systemBackground) : .primary)
-                        .frame(width: 12, height: 12)
+                        .frame(width: number * 1.5, height: number * 1.5)
                         .background { if isToday { Circle().fill(Color.accentColor) } }
                 }
             }

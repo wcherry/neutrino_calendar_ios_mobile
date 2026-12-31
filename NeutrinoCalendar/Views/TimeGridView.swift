@@ -17,8 +17,14 @@ struct TimeGridView: View {
     static let dayStartHour = 8
     static let dayEndHour = 20
 
-    private var hourHeight: CGFloat { compact ? 44 : 56 }
-    private let gutter: CGFloat = 44
+    @ScaledMetric(relativeTo: .caption2) private var textScale: CGFloat = 1
+
+    /// A single day has the room to grow with the text, up to accessibility size 3. Seven columns don't:
+    /// their text stops growing early, and tapping a day opens it alone.
+    private var isWeek: Bool { days.count > 1 }
+    private var scale: CGFloat { isWeek ? 1 : min(max(textScale, 1), 2.6) }
+    private var hourHeight: CGFloat { (compact ? 44 : 56) * scale }
+    private var gutter: CGFloat { 44 * scale }
     private var calendar: Calendar { events.calendar }
 
     var body: some View {
@@ -37,6 +43,7 @@ struct TimeGridView: View {
             .id(days.first)
             .refreshable { await events.refreshFromProviders(for: days.count > 1 ? .week : .day) }
         }
+        .dynamicTypeSize(...(isWeek ? DynamicTypeSize.xLarge : .accessibility3))
     }
 
     // MARK: - Header and all-day row
@@ -57,7 +64,9 @@ struct TimeGridView: View {
                             .frame(width: 28, height: 28)
                             .background { if isToday { Circle().fill(Color.accentColor) } }
                     }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    // All of it: a plain button otherwise answers only where something is drawn.
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(day.formatted(date: .complete, time: .omitted))

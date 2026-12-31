@@ -1,4 +1,5 @@
 import SwiftUI
+import NeutrinoUI
 
 /// The Reminders tab: open reminders soonest first, completed ones after, filtered by the web's
 /// Today / 3 days / 7 days / All and by search.
@@ -88,6 +89,7 @@ struct RemindersView: View {
             .densityRow()
             .contentShape(Rectangle())
             .onTapGesture { edit(reminder) }
+            .accessibilityAction(named: "Edit") { edit(reminder) }
             .swipeActions {
                 Button(role: .destructive) {
                     if reminder.recurrenceRule != nil { deletingRepeating = reminder } else { Task { await reminders.delete(reminder) } }
@@ -161,7 +163,7 @@ struct ReminderRow: View {
                     Label(link.text, systemImage: link.symbol)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .lineLimitUnlessLarge(1)
                 }
             }
         }
