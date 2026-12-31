@@ -1,9 +1,8 @@
 import SwiftUI
 
 /// One occurrence of an event. Neutrino's own events can be edited and deleted from here, unless
-/// their calendar is read-only. Events synced from Google, Outlook or iCloud are read-only until
-/// the server can write back to the provider (Epic 17), and a holiday always is: it is computed
-/// here, with no event on the server behind it, so it has no reminders or attachments either.
+/// their calendar is read-only. Events synced from Google, Outlook or iCloud are read-only unless
+/// their calendar syncs both ways, and a holiday always is: it is computed here, with no event on the server behind it, so it has no reminders or attachments either.
 struct EventDetailView: View {
     @EnvironmentObject var events: EventsService
     @EnvironmentObject var reminders: RemindersService
@@ -83,8 +82,12 @@ struct EventDetailView: View {
                 }
                 .padding(.vertical, 4)
             } footer: {
-                if let badge = event.source.badge {
-                    Text("Synced from \(badge). Edit it there: changes can't be sent back to \(badge) yet.")
+                if event.readOnly {
+                    Text("Only whoever organises this event, or wherever it was made, can change it.")
+                } else if let badge = event.source.badge, events.rules.reachesItsSource(event) {
+                    Text("Synced with \(badge). Changes you make here are made there too.")
+                } else if let badge = event.source.badge {
+                    Text("Synced from \(badge). Edit it there, or turn on sending changes back in Settings on the web.")
                 } else if event.source == .holidays {
                     Text("A public holiday, worked out on this iPhone from the holiday calendar you added.")
                 } else if let invitation = event.invitation {
